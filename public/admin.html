@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin panel</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- admin sign in -->
+<section id="screen-login" class="login-wrap" hidden>
+  <div class="card login-card">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 13l5 5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div>
+        <div class="brand-name" id="brand-name">Exam Platform</div>
+        <div class="brand-tag">Admin panel</div>
+      </div>
+    </div>
+    <h1>Administrator sign in</h1>
+    <p class="muted">Sign in with your username and password.</p>
+    <form id="login-form" novalidate>
+      <label class="field">
+        <span>Username</span>
+        <input id="l-username" type="text" autocomplete="username" maxlength="60" required>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="l-password" type="password" autocomplete="current-password" maxlength="200" required>
+      </label>
+      <p class="form-error" id="login-error" hidden></p>
+      <button class="btn primary block" type="submit" id="login-btn">Sign in</button>
+    </form>
+  </div>
+</section>
+
+<!-- dashboard -->
+<div id="screen-dash" hidden>
+  <header class="topbar">
+    <div class="brand small">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 13l5 5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand-name" id="brand-name-2">Exam Platform</span>
+    </div>
+    <div class="topbar-right">
+      <span class="who" id="who"></span>
+      <button class="btn ghost small" type="button" id="logout-btn">Sign out</button>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <div class="tabs" role="tablist">
+      <button class="tab active" type="button" data-tab="results">Results</button>
+      <button class="tab" type="button" data-tab="questions">Questions</button>
+      <button class="tab" type="button" data-tab="settings" id="tab-btn-settings">Settings</button>
+      <button class="tab" type="button" data-tab="access" id="tab-btn-access" hidden>Access</button>
+      <button class="tab" type="button" data-tab="account">Account</button>
+    </div>
+
+    <!-- results -->
+    <section id="tab-results">
+      <dl class="stats" id="stats"></dl>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search by name, email, account or branch" autocomplete="off">
+        <select id="status-filter">
+          <option value="">All</option>
+          <option value="submitted">Submitted</option>
+          <option value="in_progress">In progress</option>
+        </select>
+        <button class="btn ghost small" type="button" id="export-btn">Download CSV</button>
+        <button class="btn ghost small" type="button" id="refresh-btn">Refresh</button>
+      </div>
+      <div class="table-wrap" id="attempts-wrap"></div>
+      <div class="detail" id="detail"></div>
+    </section>
+
+    <!-- questions -->
+    <section id="tab-questions" hidden>
+      <div class="q-head">
+        <div class="counter" id="q-counter-admin"></div>
+        <button class="btn primary small" type="button" id="add-q-btn">New question</button>
+      </div>
+      <p class="section-note">The correct answer is set per question. Editing a question does not change the results of anyone who already took the exam.</p>
+      <div id="q-list"></div>
+    </section>
+
+    <!-- settings -->
+    <section id="tab-settings" hidden>
+      <form class="card" id="settings-form" novalidate>
+        <h2 class="card-title">Exam settings</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>Platform name</span>
+            <input id="s-brandName" type="text" maxlength="40" required>
+          </label>
+          <label class="field">
+            <span>Tagline</span>
+            <input id="s-brandTagline" type="text" maxlength="60">
+          </label>
+          <label class="field">
+            <span>Exam title</span>
+            <input id="s-examTitle" type="text" maxlength="90" required>
+          </label>
+          <label class="field">
+            <span>Duration (minutes)</span>
+            <input id="s-durationMinutes" type="number" min="1" max="180" step="1" required>
+          </label>
+          <label class="field">
+            <span>Pass mark (%)</span>
+            <input id="s-passPercent" type="number" min="0" max="100" step="1" required>
+          </label>
+        </div>
+        <label class="field">
+          <span>Text shown to examinees before they start</span>
+          <textarea id="s-examIntro" maxlength="500"></textarea>
+        </label>
+        <label class="field">
+          <span>Text shown on the result screen</span>
+          <textarea id="s-resultNote" maxlength="300"></textarea>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="s-oneAttemptPerEmail">
+          <span>One attempt per email</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="s-showScoreToExaminee">
+          <span>Examinees can see their score</span>
+        </label>
+        <button class="btn primary" type="submit" id="settings-save">Save settings</button>
+      </form>
+    </section>
+
+    <!-- access (owner only) -->
+    <section id="tab-access" hidden>
+      <div class="q-head">
+        <div class="counter" id="acc-counter"></div>
+        <button class="btn primary small" type="button" id="add-acc-btn">Add administrator</button>
+      </div>
+      <p class="section-note">An administrator you add can edit questions, see the results and adjust grades. Managing accounts, changing settings and deleting anything stays with you, the primary administrator.</p>
+      <div id="acc-list"></div>
+    </section>
+
+    <!-- account -->
+    <section id="tab-account" hidden>
+      <form class="card" id="account-form" novalidate>
+        <h2 class="card-title tight">Administrator account</h2>
+        <p class="section-note">Changing the password signs out any other device using this account.</p>
+        <label class="field">
+          <span>Username</span>
+          <input id="a-username" type="text" maxlength="60" autocomplete="username">
+        </label>
+        <label class="field">
+          <span>Current password</span>
+          <input id="a-current" type="password" autocomplete="current-password" required>
+        </label>
+        <label class="field">
+          <span>New password (8 characters or more)</span>
+          <input id="a-new" type="password" autocomplete="new-password" minlength="8" maxlength="200">
+        </label>
+        <label class="field">
+          <span>Confirm new password</span>
+          <input id="a-new2" type="password" autocomplete="new-password" maxlength="200">
+        </label>
+        <p class="form-error" id="account-error" hidden></p>
+        <button class="btn primary" type="submit" id="account-save">Save</button>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- question editor -->
+<div class="modal" id="q-modal" hidden>
+  <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="q-modal-title">
+    <h2 id="q-modal-title">New question</h2>
+    <p class="section-note tight">Mark the correct answer with the radio button next to it.</p>
+    <label class="field">
+      <span>Question text</span>
+      <textarea id="q-text" maxlength="1000" dir="auto" required></textarea>
+    </label>
+    <div id="q-options"></div>
+    <div class="editor-row">
+      <button class="btn ghost small" type="button" id="q-add-option">Add option</button>
+      <span class="counter" id="q-option-count"></span>
+    </div>
+    <label class="field points-field">
+      <span>Question points</span>
+      <input id="q-points" type="number" min="0.5" max="100" step="0.5" value="1">
+    </label>
+    <label class="switch" id="q-enabled-row">
+      <input type="checkbox" id="q-enabled" checked>
+      <span>Show this question in the exam</span>
+    </label>
+    <p class="form-error" id="q-error" hidden></p>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" id="q-cancel">Cancel</button>
+      <button class="btn primary" type="button" id="q-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- add account -->
+<div class="modal" id="acc-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="acc-modal-title">
+    <h2 id="acc-modal-title">Add administrator</h2>
+    <p class="section-note tight">They will be able to edit questions, see results and adjust grades.</p>
+    <label class="field">
+      <span>Username</span>
+      <input id="acc-username" type="text" maxlength="60" autocapitalize="none" spellcheck="false" dir="ltr">
+      <span class="err" id="acc-error">Use letters, numbers or . _ - (at least 3 characters)</span>
+    </label>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" id="acc-cancel">Cancel</button>
+      <button class="btn primary" type="button" id="acc-create">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- one-time password -->
+<div class="modal" id="secret-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="secret-title">
+    <h2 id="secret-title">Password created</h2>
+    <p id="secret-text"></p>
+    <div class="secret-box" id="secret-value"></div>
+    <p class="fineprint">Copy it now and give it to them directly. It is not shown again.</p>
+    <div class="modal-actions">
+      <button class="btn primary" type="button" id="secret-ok">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- confirm -->
+<div class="modal" id="confirm-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Confirm</h2>
+    <p id="confirm-text"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" id="confirm-no">Cancel</button>
+      <button class="btn danger" type="button" id="confirm-yes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="/admin.js"></script>
+</body>
+</html>

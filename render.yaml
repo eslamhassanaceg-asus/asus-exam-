@@ -1,0 +1,19 @@
+# Render blueprint. In Render: New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: asus-exam-platform
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # paste the Neon connection string here
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false          # choose this; it becomes the owner sign-in
+      - key: NODE_VERSION
+        value: 22.11.0

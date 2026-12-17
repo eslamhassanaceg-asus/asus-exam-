@@ -1,0 +1,75 @@
+[
+  {
+    "text": "Vivobook S5452MA: what RAM speed do you sell on?",
+    "options": ["DDR5-5600", "LPDDR4X-4266", "LPDDR5X-7467", "DDR4-3200"],
+    "correct": 2,
+    "points": 1
+  },
+  {
+    "text": "TUF A16 / F16 (FX608, FA608): what is the cooling system?",
+    "options": [
+      "Single fan, 3 heat pipes, 0dB",
+      "Dual fan, 2nd Gen Arc Flow (84 inner + 48 outer), 4 heat pipes, 0dB",
+      "Dual fan, 2 heat pipes, 45dB",
+      "Tri-fan vapor chamber, 7 heat pipes"
+    ],
+    "correct": 1,
+    "points": 1
+  },
+  {
+    "text": "ROG Strix G615: which cooling setup does it carry?",
+    "options": [
+      "Vapor chamber, dual fan, 5 heat pipes, no liquid metal",
+      "Tri-Fan, 4 heat pipes, 0dB",
+      "Dual fan Arc Flow, 84 blades, 4 heat pipes",
+      "Vapor chamber, Tri-Fan, Extreme liquid metal, 7 heat pipes"
+    ],
+    "correct": 3,
+    "points": 1
+  },
+  {
+    "text": "Zenbook UX3480AA: which screen?",
+    "options": [
+      "OLED 3K 120Hz, 500 nits, 100% DCI-P3",
+      "OLED 2.8K 90Hz, 400 nits, 100% sRGB",
+      "IPS 3K 120Hz, 500 nits, 100% sRGB",
+      "OLED 3K 60Hz, 600 nits, 100% DCI-P3"
+    ],
+    "correct": 0,
+    "points": 1
+  },
+  {
+    "text": "New ProArt H7607BA: battery capacity?",
+    "options": ["90Whr", "75Whr", "99.9Whr", "70Whr"],
+    "correct": 2,
+    "points": 1
+  },
+  {
+    "text": "NV SPARK NV1X: CUDA cores and TDP?",
+    "options": [
+      "4096 CUDA cores, up to 60W",
+      "6144 CUDA cores, up to 80W",
+      "5120 CUDA cores, up to 100W",
+      "6144 CUDA cores, up to 45W"
+    ],
+    "correct": 1,
+    "points": 1
+  },
+  {
+    "text": "Qualcomm Snapdragon X2E 88-100: what are the main KSPs?",
+    "options": [
+      "45 TOPS NPU, all-day battery life",
+      "80 TOPS NPU, 90Whr battery, 165Hz screen",
+      "40 TOPS NPU, 4 heat pipes",
+      "80 TOPS NPU (up from 45), all-day battery life"
+    ],
+    "correct": 3,
+    "points": 1
+  },
+  {
+    "text": "NV 5000 series: what do you sell on?",
+    "options": ["DLSS 3, GDDR6", "DLSS 4 Multi Frame, GDDR7", "DLSS 4, GDDR6X", "DLSS 3.5, GDDR7"],
+    "correct": 1,
+    "points": 1
+  }
+]
